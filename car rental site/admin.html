@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Golden Horse Bookings</title>
+  <style>
+    body{ font-family: Arial; padding:20px; background:#f6f8ff; }
+    .box{ max-width:1100px; margin:auto; background:white; padding:18px; border-radius:16px; }
+    h1{ margin:0 0 10px; }
+    input{ padding:10px; width:260px; border-radius:10px; border:1px solid #ccc; }
+    button{ padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700; }
+    table{ width:100%; border-collapse:collapse; margin-top:14px; }
+    th, td{ padding:10px; border-bottom:1px solid #eee; text-align:left; font-size:14px; }
+    th{ background:#f1f5ff; }
+    .muted{ color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>📋 Golden Horse Bookings</h1>
+    <p class="muted">Enter admin password to view bookings.</p>
+
+    <input id="pw" type="password" placeholder="Admin password" />
+    <button onclick="loadBookings()">Login</button>
+
+    <div id="status" class="muted" style="margin-top:10px;"></div>
+
+    <table id="table" style="display:none;">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Pickup</th>
+          <th>Pickup Date</th>
+          <th>Return Date</th>
+          <th>Car</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const ADMIN_PASSWORD = "12345"; // ✅ change this password
+
+    const SUPABASE_URL = "https://yaewguiotijzxngdajsk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_N27hwrzCkt_AIqVo6UwAcA_DW7Bkbi9";
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadBookings(){
+      const pw = document.getElementById("pw").value.trim();
+      if(pw !== ADMIN_PASSWORD){
+        alert("Wrong password ❌");
+        return;
+      }
+
+      document.getElementById("status").textContent = "Loading bookings...";
+
+      const { data, error } = await supabaseClient
+        .from("bookings")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if(error){
+        alert("Failed ❌ " + error.message);
+        return;
+      }
+
+      document.getElementById("table").style.display = "table";
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = "";
+
+      data.forEach(b => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${new Date(b.created_at).toLocaleString()}</td>
+          <td>${b.name}</td>
+          <td>${b.phone}</td>
+          <td>${b.pickup}</td>
+          <td>${b.pickup_date}</td>
+          <td>${b.return_date}</td>
+          <td>${b.car_type}</td>
+          <td>${b.note || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("status").textContent = "✅ Loaded " + data.length + " bookings.";
+    }
+  </script>
+</body>
+</html>

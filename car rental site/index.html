@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Horse Car Rental</title>
+
+  <style>
+    :root{
+      --bg:#f6f8ff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --brand:#2563eb;
+      --brand2:#16a34a;
+      --border: rgba(15, 23, 42, 0.10);
+      --shadow: 0 18px 45px rgba(2, 8, 23, 0.12);
+      --radius: 18px;
+      --radius2: 26px;
+    }
+    *{ box-sizing:border-box; padding:0; margin:0; }
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(900px 500px at 10% 0%, rgba(37,99,235,.12), transparent 55%),
+                  radial-gradient(800px 450px at 100% 10%, rgba(22,163,74,.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a{ color: inherit; text-decoration:none; }
+    .container{
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    nav{
+      position: sticky; top:0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(246,248,255,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      letter-spacing: .3px;
+    }
+    .logo-badge{
+      width: 36px; height: 36px;
+      display:grid; place-items:center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #60a5fa);
+      box-shadow: 0 12px 30px rgba(37,99,235,0.22);
+      font-weight: 900;
+      color:#fff;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .nav-links a:hover{ color: var(--text); }
+    .btn{
+      border: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: transform .15s ease, opacity .15s ease, background .2s;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #60a5fa);
+      color:#fff;
+    }
+    .btn.ghost{
+      background: rgba(2, 8, 23, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* HERO */
+    header{ padding: 44px 0 26px; }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-card{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius2);
+      padding: 26px;
+      overflow:hidden;
+      position: relative;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center; gap:8px;
+      border: 1px solid var(--border);
+      background: rgba(2, 8, 23, 0.04);
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .hero h1{
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .hero p{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 55ch;
+      margin-bottom: 18px;
+    }
+    .hero-actions{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .stats{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .stat{
+      border: 1px solid var(--border);
+      background: rgba(2, 8, 23, 0.03);
+      padding: 10px 12px;
+      border-radius: 16px;
+      min-width: 160px;
+    }
+    .stat b{ display:block; font-size: 18px; }
+    .stat span{ color: var(--muted); font-weight: 800; font-size: 13px; }
+
+    /* Booking Widget */
+    .booking{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.88);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius2);
+      padding: 18px;
+    }
+    .booking h3{ font-size: 16px; margin-bottom: 10px; }
+    form{ display:grid; gap: 10px; }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 900;
+      margin-bottom: 5px;
+      display:block;
+    }
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(37,99,235,0.6);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+    .note{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section{ padding: 34px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-title h2{ font-size: 22px; }
+    .section-title p{ color: var(--muted); max-width: 70ch; font-weight: 600; }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 18px 40px rgba(2,8,23,.10);
+      overflow:hidden;
+    }
+
+    /* Car Image */
+    .car-img{
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display:block;
+      background: #e2e8f0;
+    }
+
+    .card-top{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 10px;
+    }
+    .pill{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.22);
+      font-size: 12px;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+    .price{ font-weight: 1000; font-size: 16px; }
+    .card-body{ padding: 16px; }
+    .meta{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .meta span{
+      border: 1px solid var(--border);
+      background: rgba(2, 8, 23, 0.03);
+      padding: 10px 10px;
+      border-radius: 14px;
+    }
+    .card-actions{
+      padding: 16px;
+      display:flex;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .btn.small{ padding: 10px 12px; border-radius: 14px; font-size: 13px; }
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .box{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.88);
+      border-radius: var(--radius2);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .box h3{ margin-bottom: 10px; }
+    .box p{ color: var(--muted); margin-bottom: 12px; font-weight: 650; }
+
+    footer{
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align:center;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#home">
+        <div class="logo-badge">GH</div>
+        <span>Golden Horse Car Rental</span>
+      </a>
+      <div class="nav-links">
+        <a href="#fleet">Cars</a>
+        <a href="#book">Booking</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn primary" href="#book">Book Now</a>
+
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home">
+    <div class="container hero">
+      <div class="hero-card">
+        <div class="tag">🚘 Premium cars • With driver only • Easy booking</div>
+        <h1>Luxury & comfort rental<br/>for your trips.</h1>
+        <p>
+            ယာဉ်မောင်းသူက အချိန်မှန်စွာ လာရောက်ခေါ်ဆောင်ပေးမည်ဖြစ်ပြီး
+            လေဆိပ်သွားလာရေး၊ မင်္ဂလာပွဲများ၊ လုပ်ငန်းဆိုင်ရာတွေ့ဆုံမှုများနှင့်
+            မိသားစုခရီးစဉ်များအတွက် အကောင်းဆုံးဖြစ်သည်။
+          </p>
+          
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#book">✅ Start Booking</a>
+          <a class="btn ghost" href="#fleet">View Cars</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <b>With Driver</b>
+            <span>No self-drive</span>
+          </div>
+          <div class="stat">
+            <b>Premium Cars</b>
+            <span>Clean & safe</span>
+          </div>
+          <div class="stat">
+            <b>Fast Booking</b>
+            <span>09408608568</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING -->
+      <div class="booking" id="book">
+        <h3>📅 Booking Request</h3>
+
+        <form id="bookingForm">
+            <div class="grid2">
+                <div>
+                  <label>Your Name</label>
+                  <input required name="name" placeholder="Your name" />
+                </div>
+                <div>
+                  <label>Phone Number</label>
+                  <input required name="phone" placeholder="09xxxxxxxxx" />
+                </div>
+              </div>
+              
+          <div>
+            <label>Pickup Location</label>
+            <input required name="pickup" placeholder="e.g., Mandalay Airport" />
+          </div>
+
+          <div class="grid2">
+            <div>
+              <label>Pickup Date</label>
+              <input required name="pickupDate" type="date" />
+            </div>
+            <div>
+              <label>Return Date</label>
+              <input required name="returnDate" type="date" />
+            </div>
+          </div>
+
+          <div>
+            <label>Select Car</label>
+            <select required name="carType">
+              <option value="">Select</option>
+              <option value="Toyota Alphard">Toyota Alphard</option>
+              <option value="Toyota Mark II">Toyota Mark II</option>
+            </select>
+          </div>
+
+          <button class="btn primary" type="submit">
+            Submit Booking Request
+          </button>
+          
+
+
+          <div class="note">
+            ✅ Booking will be saved. We will contact you soon.
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLEET -->
+  <section id="fleet">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>🚗 Available Cars</h2>
+          <p>Only premium cars with driver.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <!-- Alphard -->
+        <div class="card">
+            <img class="car-img"
+            src="images/alphard.jpg"
+            alt="Toyota Alphard" />
+       
+
+          <div class="card-top">
+            <span class="pill">Luxury MPV</span>
+            <span class="price">MMK / day</span>
+          </div>
+
+          <div class="card-body">
+            <h3>Toyota Alphard</h3>
+            <p style="color:var(--muted); margin-top:8px; font-weight:650;">
+              Best for VIP, airport pickup, weddings, and family travel.
+            </p>
+
+            <div class="meta">
+              <span>👥 7 Seats</span>
+              <span>🧳 Large space</span>
+              <span>🧑‍✈️ With Driver</span>
+              <span>❄️ AC comfort</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn primary small" onclick="scrollToBooking('Toyota Alphard')">Book Alphard</button>
+            <button class="btn ghost small" onclick="alert('You can add a detail page later ✅')">Details</button>
+          </div>
+        </div>
+
+        <!-- Mark 2 -->
+        <div class="card">
+            <img class="car-img"
+            src="images/mark2.png"
+            alt="Toyota Mark II" />
+       
+
+          <div class="card-top">
+            <span class="pill">Sedan</span>
+            <span class="price">MMK / day</span>
+          </div>
+
+          <div class="card-body">
+            <h3>Toyota Mark II</h3>
+            <p style="color:var(--muted); margin-top:8px; font-weight:650;">
+              Classic comfortable sedan for city rides and business trips.
+            </p>
+
+            <div class="meta">
+              <span>👥 5 Seats</span>
+              <span>🧳 2–3 Bags</span>
+              <span>🧑‍✈️ With Driver</span>
+              <span>🏙️ City use</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn primary small" onclick="scrollToBooking('Toyota Mark II')">Book Mark II</button>
+            <button class="btn ghost small" onclick="alert('You can add a detail page later ✅')">Details</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>📞 Contact</h2>
+          
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="box">
+          <h3>Golden Horse Car Rental</h3>
+          <p>
+            📍 Mandalay, Myanmar <br />
+            📞 +95 9 408 608 568 <br />
+            ✉️ golden_horse@carrental.com
+          </p>
+          <a class="btn primary" href="#book">Book Now</a>
+        </div>
+
+        <div class="box">
+          <h3>Send us a message</h3>
+          <form id="contactForm">
+            <div class="grid2">
+              <div>
+                <label>Your Name</label>
+                <input required name="name" placeholder="Your name" />
+              </div>
+              <div>
+                <label>Phone</label>
+                <input required name="phone" placeholder="+95..." />
+              </div>
+            </div>
+            <div>
+              <label>Message</label>
+              <textarea required name="message" rows="4" placeholder="Tell us what you need..."></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Golden Horse Car Rental • All Rights Reserved
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // set min date for booking
+    const pickupDate = document.querySelector('input[name="pickupDate"]');
+    const returnDate = document.querySelector('input[name="returnDate"]');
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    const minDate = `${yyyy}-${mm}-${dd}`;
+    pickupDate.min = minDate;
+    returnDate.min = minDate;
+
+    pickupDate.addEventListener("change", () => {
+      if (pickupDate.value) returnDate.min = pickupDate.value;
+    });
+
+    // booking form submit -> WhatsApp
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+
+  if (data.returnDate < data.pickupDate) {
+    alert("Return date must be after pickup date.");
+    return;
+  }
+
+  const msg =
+    `မင်္ဂလာပါ Golden Horse Car Rental!%0A%0A` +
+    `ကားအငှားစာရင်းတင်လိုပါသည်။%0A%0A` +
+    `ကားအမျိုးအစား: ${data.carType}%0A` +
+    `Pickup နေရာ: ${data.pickup}%0A` +
+    `Pickup Date: ${data.pickupDate}%0A` +
+    `Return Date: ${data.returnDate}%0A%0A` +
+    `စျေးနှုန်းနှင့် ရရှိနိုင်မှုကို အတည်ပြုပေးပါ။`;
+
+  
+});
+
+
+    // contact form -> email
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+
+      const msg =
+        `Customer Message%0A%0A` +
+        `Name: ${data.name}%0A` +
+        `Phone: ${data.phone}%0A` +
+        `Message: ${data.message}`;
+
+      const mail = "swift@carrental.com"; // change later
+      window.location.href = `mailto:${mail}?subject=Car Rental Inquiry&body=${msg}`;
+    });
+
+    function scrollToBooking(car){
+      document.querySelector('select[name="carType"]').value = car;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL = "https://yaewguiotijzxngdajsk.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_N27hwrzCkt_AIqVo6UwAcA_DW7Bkbi9";
+  
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+  
+      if (data.returnDate < data.pickupDate) {
+        alert("Return date must be after pickup date.");
+        return;
+      }
+  
+      // ✅ 1) Insert into database
+      const { error } = await supabaseClient
+        .from("bookings")
+        .insert([{
+          name: data.name,
+          phone: data.phone,
+          pickup: data.pickup,
+          pickup_date: data.pickupDate,
+          return_date: data.returnDate,
+          car_type: data.carType,
+          note: data.note || ""
+        }]);
+  
+      if (error) {
+        alert("Booking failed ❌\n" + error.message);
+        return;
+      }
+  
+      // ✅ 2) Send Telegram notification
+      await fetch("/.netlify/functions/notify-telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          phone: data.phone,
+          pickup: data.pickup,
+          pickup_date: data.pickupDate,
+          return_date: data.returnDate,
+          car_type: data.carType,
+          note: data.note || ""
+        })
+      });
+  
+      // ✅ 3) Success message
+      alert("Booking successful ✅ We will contact you soon.");
+      form.reset();
+    });
+  </script>
+  
+
+</body>
+</html>
